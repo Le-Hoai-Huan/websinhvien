@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thêm sinh viên</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h2 class="text-center mb-4">Thêm Sinh viên mới</h2>
+            
+            <div class="card">
+                <div class="card-body">
+                    <form th:action="@{/sinhVien/add}" th:object="${sinhVien}" method="post">
+                        
+                        <!-- MSSV -->
+                        <div class="mb-3">
+                            <label for="mssv" class="form-label">Mã số sinh viên <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" th:field="*{mssv}" 
+                                   id="mssv" placeholder="Nhập MSSV (10 ký tự)"
+                                   th:classappend="${#fields.hasErrors('mssv')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('mssv')}" th:errors="*{mssv}"></div>
+                        </div>
+
+                        <!-- Họ tên -->
+                        <div class="mb-3">
+                            <label for="hoTen" class="form-label">Họ và tên <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" th:field="*{hoTen}" 
+                                   id="hoTen" placeholder="Nhập họ và tên"
+                                   th:classappend="${#fields.hasErrors('hoTen')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('hoTen')}" th:errors="*{hoTen}"></div>
+                        </div>
+
+                        <!-- Ngày sinh -->
+                        <div class="mb-3">
+                            <label for="ngaySinh" class="form-label">Ngày sinh <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" th:field="*{ngaySinh}" 
+                                   id="ngaySinh"
+                                   th:classappend="${#fields.hasErrors('ngaySinh')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('ngaySinh')}" th:errors="*{ngaySinh}"></div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                            <input type="email" class="form-control" th:field="*{email}" 
+                                   id="email" placeholder="Nhập email"
+                                   th:classappend="${#fields.hasErrors('email')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                        </div>
+
+                        <!-- Lớp -->
+                        <div class="mb-3">
+                            <label for="lop" class="form-label">Lớp</label>
+                            <select class="form-select" th:field="*{lop.maLop}" id="lop">
+                                <option value="">-- Chọn lớp --</option>
+                                <option th:each="lop : ${dsLop}" 
+                                        th:value="${lop.maLop}" 
+                                        th:text="${lop.tenLop}">
+                                </option>
+                            </select>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <button type="submit" class="btn btn-primary">Lưu</button>
+                            <a th:href="@{/sinhVien}" class="btn btn-secondary">Hủy</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="text-muted mt-3">
+                <small><span class="text-danger">*</span> Trường bắt buộc</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

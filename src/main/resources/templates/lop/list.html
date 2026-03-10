@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh sách lớp</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Quản lý Lớp</h2>
+    
+    <!-- Search Form -->
+    <div class="row mb-3">
+        <div class="col-md-8">
+            <form th:action="@{/lop}" method="get" class="d-flex">
+                <input type="text" name="keyword" th:value="${keyword}" class="form-control me-2" 
+                       placeholder="Tìm kiếm theo tên lớp...">
+                <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+                <a th:href="@{/lop}" class="btn btn-secondary ms-2">Làm mới</a>
+            </form>
+        </div>
+        <div class="col-md-4 text-end">
+            <a th:href="@{/lop/add}" class="btn btn-success">Thêm lớp mới</a>
+        </div>
+    </div>
+
+    <!-- Results Info -->
+    <div th:if="${keyword != null and keyword != ''}" class="alert alert-info">
+        Tìm thấy <strong th:text="${totalItems}">0</strong> kết quả cho "<strong th:text="${keyword}"></strong>"
+    </div>
+
+    <!-- Class List Table -->
+    <table class="table table-bordered table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Mã lớp</th>
+                <th>Tên lớp</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="lop : ${dsLop}">
+                <td th:text="${lop.maLop}"></td>
+                <td th:text="${lop.tenLop}"></td>
+                <td>
+                    <a th:href="@{/lop/update/{id}(id=${lop.maLop})}" class="btn btn-warning btn-sm">Sửa</a>
+                    <a th:href="@{/lop/delete/{id}(id=${lop.maLop})}" 
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Bạn có chắc chắn muốn xóa lớp này?')">Xóa</a>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(dsLop)}">
+                <td colspan="3" class="text-center">Không có lớp nào</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Pagination -->
+    <nav th:if="${totalPages > 1}">
+        <ul class="pagination justify-content-center">
+            <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
+                <a class="page-link" 
+                   th:href="@{/lop(page=${currentPage - 1}, keyword=${keyword})}">Trước</a>
+            </li>
+            
+            <li class="page-item" 
+                th:each="pageNum : ${#numbers.sequence(0, totalPages - 1)}"
+                th:classappend="${pageNum == currentPage} ? 'active'">
+                <a class="page-link" 
+                   th:href="@{/lop(page=${pageNum}, keyword=${keyword})}" 
+                   th:text="${pageNum + 1}">1</a>
+            </li>
+            
+            <li class="page-item" th:classappend="${currentPage == totalPages - 1} ? 'disabled'">
+                <a class="page-link" 
+                   th:href="@{/lop(page=${currentPage + 1}, keyword=${keyword})}">Sau</a>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="text-center mt-3">
+        <p>Trang <strong th:text="${currentPage + 1}">1</strong> / <strong th:text="${totalPages}">1</strong> 
+           (Tổng số: <strong th:text="${totalItems}">0</strong> lớp)</p>
+    </div>
+
+    <!-- Navigation Links -->
+    <div class="text-center mt-4">
+        <a th:href="@{/}" class="btn btn-secondary">Trang chủ</a>
+        <a th:href="@{/sinhVien}" class="btn btn-info">Quản lý Sinh viên</a>
+        <a th:href="@{/monHoc}" class="btn btn-info">Quản lý Môn học</a>
+    </div>
+</div>
+
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

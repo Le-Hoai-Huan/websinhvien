@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh sách môn học</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Quản lý Môn học</h2>
+    
+    <!-- Search Form -->
+    <div class="row mb-3">
+        <div class="col-md-8">
+            <form th:action="@{/monHoc}" method="get" class="d-flex">
+                <input type="text" name="keyword" th:value="${keyword}" class="form-control me-2" 
+                       placeholder="Tìm kiếm theo mã môn hoặc tên môn học...">
+                <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+                <a th:href="@{/monHoc}" class="btn btn-secondary ms-2">Làm mới</a>
+            </form>
+        </div>
+        <div class="col-md-4 text-end">
+            <a th:href="@{/monHoc/add}" class="btn btn-success">Thêm môn học mới</a>
+        </div>
+    </div>
+
+    <!-- Results Info -->
+    <div th:if="${keyword != null and keyword != ''}" class="alert alert-info">
+        Tìm thấy <strong th:text="${totalItems}">0</strong> kết quả cho "<strong th:text="${keyword}"></strong>"
+    </div>
+
+    <!-- Subject List Table -->
+    <table class="table table-bordered table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Mã môn học</th>
+                <th>Tên môn học</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="mon : ${dsMon}">
+                <td th:text="${mon.maMon}"></td>
+                <td th:text="${mon.tenMonHoc}"></td>
+                <td>
+                    <a th:href="@{/monHoc/update/{id}(id=${mon.maMon})}" class="btn btn-warning btn-sm">Sửa</a>
+                    <a th:href="@{/monHoc/delete/{id}(id=${mon.maMon})}" 
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Bạn có chắc chắn muốn xóa môn học này?')">Xóa</a>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(dsMon)}">
+                <td colspan="3" class="text-center">Không có môn học nào</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Pagination -->
+    <nav th:if="${totalPages > 1}">
+        <ul class="pagination justify-content-center">
+            <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
+                <a class="page-link" 
+                   th:href="@{/monHoc(page=${currentPage - 1}, keyword=${keyword})}">Trước</a>
+            </li>
+            
+            <li class="page-item" 
+                th:each="pageNum : ${#numbers.sequence(0, totalPages - 1)}"
+                th:classappend="${pageNum == currentPage} ? 'active'">
+                <a class="page-link" 
+                   th:href="@{/monHoc(page=${pageNum}, keyword=${keyword})}" 
+                   th:text="${pageNum + 1}">1</a>
+            </li>
+            
+            <li class="page-item" th:classappend="${currentPage == totalPages - 1} ? 'disabled'">
+                <a class="page-link" 
+                   th:href="@{/monHoc(page=${currentPage + 1}, keyword=${keyword})}">Sau</a>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="text-center mt-3">
+        <p>Trang <strong th:text="${currentPage + 1}">1</strong> / <strong th:text="${totalPages}">1</strong> 
+           (Tổng số: <strong th:text="${totalItems}">0</strong> môn học)</p>
+    </div>
+
+    <!-- Navigation Links -->
+    <div class="text-center mt-4">
+        <a th:href="@{/}" class="btn btn-secondary">Trang chủ</a>
+        <a th:href="@{/lop}" class="btn btn-info">Quản lý Lớp</a>
+        <a th:href="@{/sinhVien}" class="btn btn-info">Quản lý Sinh viên</a>
+    </div>
+</div>
+
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>
